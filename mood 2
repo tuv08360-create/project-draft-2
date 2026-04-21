@@ -1,0 +1,111 @@
+class Song:
+    def __init__(self, title, artist, mood):
+        self.title = title
+        self.artist = artist
+        self.mood = mood
+
+    def display(self):
+        print(f"🎵 {self.title} - {self.artist}")
+
+
+class MoodSync:
+    def __init__(self):
+        self.songs = [
+
+            # 🌙 Late Night
+            Song("After Hours", "The Weeknd", "Late Night"),
+            Song("Call Out My Name", "The Weeknd", "Late Night"),
+            Song("PILLOWTALK", "Zayn", "Late Night"),
+            Song("Right Now", "Chase Atlantic", "Late Night"),
+            Song("Nights Like This", "PARTYNEXTDOOR", "Late Night"),
+            Song("wave", "wave to earth", "Late Night"),
+
+            # 💔 Heartbreak
+            Song("Die For You", "The Weeknd", "Heartbreak"),
+            Song("Apocalypse", "Cigarettes After Sex", "Heartbreak"),
+            Song("Heather", "Conan Gray", "Heartbreak"),
+            Song("The Cut That Always Bleeds", "Conan Gray", "Heartbreak"),
+            Song("505", "Arctic Monkeys", "Heartbreak"),
+
+            # ☁️ Chill
+            Song("Talk Too Much", "Chase Atlantic", "Chill"),
+            Song("Swim", "Chase Atlantic", "Chill"),
+            Song("Sweater Weather", "The Neighbourhood", "Chill"),
+            Song("bad", "wave to earth", "Chill"),
+            Song("Pink + White", "Frank Ocean", "Chill"),
+
+            # 🎬 Main Character
+            Song("Starboy", "The Weeknd", "Main Character"),
+            Song("Reminder", "The Weeknd", "Main Character"),
+            Song("Wish You Were Sober", "Conan Gray", "Main Character"),
+            Song("R.I.P. 2 My Youth", "The Neighbourhood", "Main Character"),
+
+            # 🔥 Gym
+            Song("HUMBLE.", "Kendrick Lamar", "Gym"),
+            Song("DNA.", "Kendrick Lamar", "Gym"),
+            Song("Alright", "Kendrick Lamar", "Gym"),
+            Song("POWER", "Kanye West", "Gym"),
+        ]
+
+    def get_playlist(self, mood):
+        print(f"\n🎧 Your {mood} Playlist:\n")
+        for song in self.songs:
+            if song.mood == mood:
+                song.display()
+
+    def mood_description(self, mood):
+        descriptions = {
+            "Late Night": "You exist between silence and neon lights 🌃",
+            "Heartbreak": "You turn emotions into quiet poetry 💔",
+            "Chill": "You float like background music ☁️",
+            "Main Character": "Every step feels cinematic 🎬",
+            "Gym": "You transform energy into power 🔥"
+        }
+        print("\n🧠 Mood Insight:")
+        print(descriptions.get(mood))
+
+    def music_persona(self, mood):
+        personas = {
+            "Late Night": "🌙 The Midnight Dreamer",
+            "Heartbreak": "💔 The Emotional Poet",
+            "Chill": "☁️ The Soft Soul",
+            "Main Character": "🎬 The Cinematic Icon",
+            "Gym": "🔥 The Power Machine"
+        }
+        print("\n🌟 Your Music Persona:")
+        print(personas.get(mood))
+
+
+def main():
+    app = MoodSync()
+
+    print("\n🎧 Welcome to MOODSYNC 🎧")
+    print("Choose your vibe:\n")
+    print("1. Late Night 🌙")
+    print("2. Heartbreak 💔")
+    print("3. Chill ☁️")
+    print("4. Main Character 🎬")
+    print("5. Gym 🔥")
+
+    choice = input("\nEnter your choice: ")
+
+    mood_map = {
+        "1": "Late Night",
+        "2": "Heartbreak",
+        "3": "Chill",
+        "4": "Main Character",
+        "5": "Gym"
+    }
+
+    mood = mood_map.get(choice)
+
+    if mood:
+        app.get_playlist(mood)
+        app.mood_description(mood)
+        app.music_persona(mood)
+    else:
+        print("Invalid choice!")
+
+
+if __name__ == "__main__":
+    main()
